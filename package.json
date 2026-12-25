@@ -1,0 +1,10 @@
+{
+  "name": "glass-cut-planner",
+  "version": "1.0.0",
+  "description": "Plans edge-to-edge glass cuts and compares which stock sheets are worth keeping",
+  "type": "module",
+  "exports": "./src/planner.js",
+  "scripts": { "test": "node --test", "demo": "node src/demo.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

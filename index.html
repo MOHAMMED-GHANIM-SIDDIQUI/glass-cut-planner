@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-repo="glass-cut-planner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass cut planner</title>
+<meta name="description" content="Plan an order of glass panes, watch every edge-to-edge cut, and see which stock sheets waste the least.">
+<meta property="og:title" content="Glass cut planner">
+<meta property="og:description" content="Plan an order, watch every cut, and see which stock sheets waste the least.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/">
+<meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/base.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><b>Glass cut planner</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner">Code on GitHub</a></header>
+<main>
+<section class="intro">
+  <h1>Cut glass with less waste</h1>
+  <p class="lead">Glass snaps in a straight line, so every cut must run edge to edge. Change the order, then drag the slider to watch the sheet come apart one cut at a time.</p>
+
+  <div class="bench">
+    <form class="pane deep" id="form" onsubmit="return false">
+      <h2 class="small">The order, in mm</h2>
+      <div id="panes"></div>
+      <div class="acts"><button type="button" id="add">Add a pane</button><button type="button" id="shuffle">Random order</button></div>
+      <fieldset><legend>Sheets in stock</legend><div id="stock" class="stock"></div></fieldset>
+      <label class="line"><input type="checkbox" id="turn" checked> Panes may be turned</label>
+      <label class="trim">Edge trim, <span id="trimv">20</span> mm each side<input type="range" id="trim" min="0" max="50" step="5" value="20"></label>
+    </form>
+
+    <div class="pane stage">
+      <p id="result" class="result" aria-live="polite"></p>
+      <div id="sheet" class="sheet"></div>
+      <div class="scrub">
+        <button type="button" id="play" class="go">Cut it</button>
+        <input type="range" id="cut" min="0" value="0" aria-label="Number of cuts made">
+        <span id="cutv" class="num"></span>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pick">
+  <div>
+    <h2>Which sheets are worth keeping?</h2>
+    <p class="lead">More sizes in the warehouse is not always better. This tries every mix of stock sheets on your order and ranks them by how much glass ends up in a pane.</p>
+    <button type="button" id="compare" class="go">Compare every mix</button>
+    <button type="button" id="save">Download this sheet as SVG</button>
+  </div>
+  <ol id="ranking" class="ranking"><li class="empty">Press the button to rank the mixes for the order above.</li></ol>
+</section>
+
+<section>
+  <h2>How it decides</h2>
+  <div class="how">
+    <div><h3>Fill one sheet at a time</h3><p>For every stock size it tries four orders of the panes and three ways to split what is left, then keeps the fullest sheet.</p></div>
+    <div><h3>Leave thin strips, not odd shapes</h3><p>Each pane goes where it leaves the thinnest strip. Two straight cuts always leave clean rectangles.</p></div>
+    <div><h3>Prove it can be cut</h3><p>Tests replay hundreds of random plans and check that each cut splits exactly one piece, edge to edge.</p></div>
+    <div><h3>Know its limits</h3><p>It is a fast, greedy method, so it can re-plan as you type. It does not promise the perfect answer.</p></div>
+  </div>
+</section>
+</main>
+</div>
+<script type="module" src="site/app.js"></script>
+<script type="module" src="site/series.js"></script>
+</body>
+</html>
