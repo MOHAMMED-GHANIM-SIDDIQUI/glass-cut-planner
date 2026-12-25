@@ -1,0 +1,32 @@
+.bench{display:grid;gap:6px}
+@media (min-width:940px){.bench{grid-template-columns:minmax(23rem,27rem) minmax(0,1fr)}}
+h2.small{font-size:1.5rem;margin-bottom:.8rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 7.6rem;grid-template-areas:"name step" "dim step";gap:.1rem .8rem;align-items:center;padding:.5rem 0 .6rem;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.row .name{grid-area:name}.row .dim{grid-area:dim;padding-left:1.4rem}.row .step{grid-area:step}
+.row .name{display:flex;align-items:center;gap:.5rem;min-width:0}.row .name i{width:.9rem;height:1.25rem;border-radius:2px;flex:none;background:var(--c)}
+.row .name input{border-color:transparent;padding-inline:.25rem;font-weight:600;width:100%;min-width:0}.row .name input:hover{border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.dim{display:flex;align-items:center;gap:.25rem}.dim input{width:4.35rem;text-align:right;padding:.2rem .4rem;min-height:2.2rem;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;justify-content:space-between}.step output{font-weight:700;font-variant-numeric:tabular-nums;min-width:1.5rem;text-align:center}
+.step button{min-height:2.6rem;width:2.4rem;padding:0;font-size:1.2rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.4rem}
+fieldset{border:0;padding:0;margin:0 0 .6rem}legend{padding:0;font-weight:600;margin-bottom:.25rem}
+.stock{display:grid;grid-template-columns:1fr 1fr;column-gap:.8rem}.stock label,.line{display:flex;align-items:center;gap:.6rem;min-height:2.5rem;cursor:pointer}
+.trim{display:block;margin-top:.5rem}
+.stage{--pane:var(--clear);display:flex;flex-direction:column}
+.result{margin:0 0 1rem;font-size:1.1rem}
+.sheet{flex:1;display:grid;place-items:center}.sheet svg{width:100%;height:auto;max-height:66vh;display:block}
+svg text{font:600 1px Archivo,sans-serif;fill:var(--ink)}
+.piece{stroke:var(--ink);stroke-width:7}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;margin:1rem 0}
+.scrub button{min-width:6.6rem}
+.thumbs{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr))}
+.thumbs button{display:block;padding:.4rem;border-color:transparent;text-align:left;font-weight:500;font-size:.95rem;min-height:0}.thumbs svg{width:100%;height:auto;display:block;margin-bottom:.3rem}
+.thumbs [aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.pick{display:grid;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}.pick button{margin:0 .4rem .5rem 0}
+@media (min-width:860px){.pick{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.ranking{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.ranking li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem 1rem;font-variant-numeric:tabular-nums}
+.ranking i{grid-column:1/-1;height:14px;background:var(--faint)}.ranking i::before{content:"";display:block;height:100%;width:var(--v);background:var(--edge);animation:grow .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 0}
+.ranking li.top i::before{background:var(--amber)}.ranking li.top{font-weight:700}.ranking small{grid-column:1/-1;color:var(--soft);font-weight:400}
+.ranking .empty{display:block;color:var(--soft);padding:1.4rem;border:1.5px dashed var(--rule)}
+@keyframes grow{from{transform:scaleX(0)}}
