@@ -15,7 +15,7 @@ fieldset{border:0;padding:0;margin:0 0 .6rem}legend{padding:0;font-weight:600;ma
 .stage{--pane:var(--clear);display:flex;flex-direction:column}
 .result{margin:0 0 1rem;font-size:1.1rem}
 .sheet{flex:1;display:grid;place-items:center}.sheet svg{width:100%;height:auto;max-height:66vh;display:block}
-svg text{font:600 1px Archivo,sans-serif;fill:var(--ink)}
+svg text{font:600 1px Anek,sans-serif;fill:var(--ink)}
 .piece{stroke:var(--ink);stroke-width:7}
 .scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;margin:1rem 0}
 .scrub button{min-width:6.6rem}
