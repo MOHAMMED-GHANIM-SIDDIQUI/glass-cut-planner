@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glass cut planner</title>
-<meta name="description" content="Plan an order of glass panes, watch every edge-to-edge cut, and see which stock sheets waste the least.">
-<meta property="og:title" content="Glass cut planner">
-<meta property="og:description" content="Plan an order, watch every cut, and see which stock sheets waste the least.">
+<title>Glass Cut Planner</title>
+<meta name="description" content="Plans how to cut an order of glass panes from stock sheets, shows each cut, and compares the waste for different sheet sizes.">
+<meta property="og:title" content="Glass Cut Planner">
+<meta property="og:description" content="Plans glass cutting step by step and compares the waste for different sheet sizes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/">
 <meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/images/share.png">
@@ -18,11 +18,11 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><b>Glass cut planner</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner">Code on GitHub</a></header>
+<header class="top"><b>Glass Cut Planner</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner">Code on GitHub</a></header>
 <main>
 <section class="intro">
-  <h1>Cut glass with less waste</h1>
-  <p class="lead">Glass snaps in a straight line, so every cut must run edge to edge. Change the order, then drag the slider to watch the sheet come apart one cut at a time.</p>
+  <h1>Cutting plans for glass orders</h1>
+  <p class="lead">Glass has to be cut in a straight line from one edge of the sheet to the other, which limits how panes can be arranged. Enter an order and use the slider to see each cut in sequence.</p>
 
   <div class="bench">
     <form class="pane deep" id="form" onsubmit="return false">
@@ -38,7 +38,7 @@
       <p id="result" class="result" aria-live="polite"></p>
       <div id="sheet" class="sheet"></div>
       <div class="scrub">
-        <button type="button" id="play" class="go">Cut it</button>
+        <button type="button" id="play" class="go">Cutting plan</button>
         <input type="range" id="cut" min="0" value="0" aria-label="Number of cuts made">
         <span id="cutv" class="num"></span>
       </div>
@@ -49,21 +49,21 @@
 
 <section class="pick">
   <div>
-    <h2>Which sheets are worth keeping?</h2>
-    <p class="lead">More sizes in the warehouse is not always better. This tries every mix of stock sheets on your order and ranks them by how much glass ends up in a pane.</p>
-    <button type="button" id="compare" class="go">Compare every mix</button>
+    <h2>Comparing stock sizes</h2>
+    <p class="lead">Stocking more sheet sizes does not always reduce waste. This compares every combination of stock sizes for the order above and ranks them by the share of glass used.</p>
+    <button type="button" id="compare" class="go">Compare combinations</button>
     <button type="button" id="save">Download this sheet as SVG</button>
   </div>
-  <ol id="ranking" class="ranking"><li class="empty">Press the button to rank the mixes for the order above.</li></ol>
+  <ol id="ranking" class="ranking"><li class="empty">Select the button to compare the combinations for this order.</li></ol>
 </section>
 
 <section>
-  <h2>How it decides</h2>
+  <h2>How it works</h2>
   <div class="how">
-    <div><h3>Fill one sheet at a time</h3><p>For every stock size it tries four orders of the panes and three ways to split what is left, then keeps the fullest sheet.</p></div>
-    <div><h3>Leave thin strips, not odd shapes</h3><p>Each pane goes where it leaves the thinnest strip. Two straight cuts always leave clean rectangles.</p></div>
-    <div><h3>Prove it can be cut</h3><p>Tests replay hundreds of random plans and check that each cut splits exactly one piece, edge to edge.</p></div>
-    <div><h3>Know its limits</h3><p>It is a fast, greedy method, so it can re-plan as you type. It does not promise the perfect answer.</p></div>
+    <div><h3>One sheet at a time</h3><p>For each stock size, the planner tries four pane sequences and three ways of splitting the remaining glass, and keeps the layout that uses the most of the sheet.</p></div>
+    <div><h3>Placement rule</h3><p>Each pane is placed where it leaves the narrowest offcut. Two straight cuts separate it, and the remaining pieces are still rectangles.</p></div>
+    <div><h3>Tests</h3><p>The tests replay hundreds of random plans and confirm that every cut runs from edge to edge and splits exactly one piece.</p></div>
+    <div><h3>Limitations</h3><p>This is a greedy method. It is fast enough to update while you type, but it does not guarantee the best possible layout.</p></div>
   </div>
 </section>
 </main>

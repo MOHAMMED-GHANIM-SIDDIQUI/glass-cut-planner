@@ -70,7 +70,7 @@ function replan({ keepSheet = false } = {}) {
   } catch (error) {
     plan = null;
     const pane = panes.find((p) => error.message.includes(`Pane ${p.id} `));
-    $("result").innerHTML = `<span class="big">${esc(pane ? `${pane.name} is too big` : error.message)}</span>${pane ? "It does not fit any sheet you have in stock. Add a larger sheet or allow turning." : ""}`;
+    $("result").innerHTML = `<span class="big">${esc(pane ? `${pane.name} is too big` : error.message)}</span>${pane ? "It does not fit any of the selected sheets. Add a larger sheet or allow rotation." : ""}`;
     $("sheet").innerHTML = $("thumbs").innerHTML = $("cutv").textContent = "";
     return;
   }
@@ -180,7 +180,7 @@ $("compare").onclick = () => {
     .slice(0, 6);
   $("ranking").innerHTML = ranked.length
     ? ranked.map((o, i) => `<li class="${i ? "" : "top"}"><span>${o.name}</span><span>${pct(o.plan.totals.yield)}</span><i style="--v:${pct(o.plan.totals.yield)}"></i><small>${plural(o.sizes, "size")} to stock, ${plural(o.plan.totals.sheets, "sheet")} used</small></li>`).join("")
-    : `<li class="empty">No mix can fit this order. Make the largest pane smaller.</li>`;
+    : `<li class="empty">None of the combinations can fit this order. Try reducing the size of the largest pane.</li>`;
 };
 $("save").onclick = () => {
   if (!plan) return;
